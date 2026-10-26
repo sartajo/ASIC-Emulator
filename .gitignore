@@ -1,0 +1,3 @@
+test/sim_build/
+*.vcd
+*.fst
