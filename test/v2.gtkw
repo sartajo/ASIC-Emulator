@@ -1,0 +1,25 @@
+[*] V2 SPI sensor, one transaction
+[size] 1150 650
+[sst_width] 180
+[signals_width] 210
+[sst_expanded] 0
+@28
+tb_v2.cs
+tb_v2.sclk
+tb_v2.mosi
+tb_v2.miso
+@22
+tb_v2.oe[7:0]
+tb_v2.report_data[7:0]
+@28
+tb_v2.report_done
+@24
+tb_v2.dut.pc[4:0]
+@22
+tb_v2.dut.core.instr[15:0]
+tb_v2.dut.core.s[7:0]
+@24
+tb_v2.dut.core.count[7:0]
+@28
+tb_v2.dut.running
+tb_v2.clk

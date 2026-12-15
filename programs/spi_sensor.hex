@@ -1,0 +1,22 @@
+// V2 draft, 16-bit words for $readmemh. Numbers at left in comments are decimal PCs.
+// Guard on P0 low (CS). P1 = SCLK, P2 = MOSI, P3 = MISO.
+4013  //  0  DRIVE P3, 0      Enable MISO and send zeros during the command.
+6008  //  1  COUNT 8
+1001  //  2  WAIT P1, 0       Arm for the next rising edge.
+1009  //  3  WAIT P1, 1
+2002  //  4  IN P2            Shift the MOSI bit into S.
+7002  //  5  LOOP 2           Repeat until all 8 bits have arrived.
+C000  //  6  REPORT           Copy S to rx_data and pulse rx_done.
+8001  //  7  CMP 0x01
+900B  //  8  JNE 11
+50A5  //  9  SET 0xA5         Recognized command.
+A00C  // 10  JMP 12
+5000  // 11  SET 0x00         Other command.
+6008  // 12  COUNT 8
+1001  // 13  WAIT P1, 0       First fall is the end of command bit 0.
+3003  // 14  OUT P3           Drive S[7] and shift left.
+1009  // 15  WAIT P1, 1       Controller samples this bit.
+700D  // 16  LOOP 13
+1001  // 17  WAIT P1, 0       Hold last bit through the high phase.
+4013  // 18  DRIVE P3, 0      Extra bytes read zero.
+A013  // 19  JMP 19           Guard restarts at PC 0 on deselection.
